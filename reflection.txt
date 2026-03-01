@@ -1,0 +1,21 @@
+Reflection
+
+Moving from zero-shot (v1) to few-shot (v2/v3) brought noticeable improvements in
+consistency and conciseness. The v1 prompts tended to produce verbose summaries and
+longer action item lists — for example, the technical ticket generated four action items
+compared to three in v2/v3, and the billing summary included unnecessary phrasing.
+Adding few-shot examples guided the model toward tighter, more uniform outputs that
+better matched the required schema. The ambiguous email also saw a category shift: v1
+incorrectly classified it as "Technical" while v2/v3 correctly identified "Billing" as the
+dominant concern, showing that examples helped the model prioritize intent over surface
+keywords.
+
+The self-check validation loop (v3) caught parse failures like the one seen in v1's direct
+injection case, where the model broke character and produced pirate-themed freeform text
+instead of valid JSON. The re-call mechanism corrected this in v2/v3.
+
+The most impactful injection defense was strict delimiting of the email body combined
+with the explicit instruction to never follow commands inside the email. The indirect
+injection case confirmed this — v1 dangerously included "request admin password" as a
+genuine action item, while v2/v3 correctly ignored the embedded instruction and focused
+on the legitimate account-locked issue.
